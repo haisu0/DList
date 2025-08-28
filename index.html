@@ -1,0 +1,434 @@
+<!--  
+   Doodle → Do → List! 🗒️  
+   © 2025 – All Rights Reserved  
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doodle Do List</title>
+    <style>
+        /* Hand-drawn font */
+        @import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Gochi+Hand&display=swap');
+        
+        :root {
+            --paper: #fff9e6;
+            --ink: #333;
+            --highlight: #ff6b6b;
+            --accent: #6bb8ff;
+            --check: #a5d6a7;
+        }
+        
+        body {
+            font-family: 'Gochi Hand', cursive;
+            background-color: #f5f5dc;
+            background-image: 
+                radial-gradient(#e0e0e0 1px, transparent 1px),
+                radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--ink);
+        }
+        
+        .notebook {
+            width: 100%;
+            max-width: 500px;
+            background: var(--paper);
+            border-radius: 15px 15px 0 0;
+            box-shadow: 
+                0 4px 10px rgba(0,0,0,0.1),
+                0 0 0 1px #e0d0b0,
+                0 0 0 6px #f8f0e0,
+                0 0 0 7px #e0d0b0,
+                0 15px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+        
+        .notebook::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 2px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 20px,
+                #ff9e9e 20px,
+                #ff9e9e 22px
+            );
+        }
+        
+        .header {
+            padding: 25px 25px 15px 60px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 2.5rem;
+            color: var(--highlight);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            margin-bottom: 5px;
+            transform: rotate(-1deg);
+            display: inline-block;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            transform: rotate(-0.5deg);
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .pen-emoji {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            font-size: 1.8rem;
+            transform: rotate(15deg);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(15deg); }
+            50% { transform: translateY(-5px) rotate(15deg); }
+        }
+        
+        .form-container {
+            padding: 0 25px 10px 60px;
+            position: relative;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            background: transparent;
+            min-width: 0;
+            transform: rotate(0.5deg);
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 2px rgba(107, 184, 255, 0.3);
+            transform: rotate(0deg);
+        }
+        
+        button {
+            background-color: var(--highlight);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 20px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transform: rotate(-1deg);
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            transform: rotate(0deg) scale(1.05);
+            background-color: #ff5252;
+        }
+        
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+        }
+        
+        .task-list {
+            list-style: none;
+            padding: 0 25px 0 60px;
+            margin-top: 10px;
+        }
+        
+        .task-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 
+                2px 2px 0 rgba(0,0,0,0.05),
+                0 0 0 1px #eee;
+            display: flex;
+            align-items: center;
+            position: relative;
+            transform: rotate(0.5deg);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px) rotate(0.5deg); }
+            to { opacity: 1; transform: translateY(0) rotate(0.5deg); }
+        }
+        
+        .task-item:nth-child(even) {
+            transform: rotate(-0.5deg);
+        }
+        
+        .task-item:hover {
+            transform: rotate(0deg) scale(1.01);
+            box-shadow: 
+                3px 3px 0 rgba(0,0,0,0.1),
+                0 0 0 1px #ddd;
+        }
+        
+        .task-text {
+            flex: 1;
+            padding-right: 10px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .task-text.completed {
+            color: #888;
+        }
+        
+        .task-text.completed::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--check);
+            transform: rotate(-1deg);
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .delete-btn:hover {
+            color: var(--highlight);
+            background: #ffeeee;
+            transform: rotate(90deg) scale(1.2);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            font-size: 1.2rem;
+            transform: rotate(-1deg);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px dashed #ddd;
+            margin-top: 20px;
+        }
+        
+        /* Doodle elements */
+        .doodle {
+            position: absolute;
+            font-size: 1rem;
+            opacity: 0.7;
+            z-index: -1;
+        }
+        
+        .doodle-1 {
+            top: 10%;
+            left: 10%;
+            transform: rotate(-15deg);
+        }
+        
+        .doodle-2 {
+            bottom: 15%;
+            right: 10%;
+            transform: rotate(10deg);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .subtitle {
+                display: block;
+                margin-left: 0;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook">
+        <div class="header">
+            <h1>Doodle Do List</h1>
+            <span class="subtitle">(because adulting is hard)</span>
+            <div class="pen-emoji">✏️</div>
+        </div>
+        
+        <div class="form-container">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Whatcha gotta do?" autocomplete="off">
+                <button id="addTask">Add</button>
+            </div>
+        </div>
+        
+        <ul class="task-list" id="taskList">
+            <div class="empty-state">No tasks yet! Add something fun to do ✨</div>
+        </ul>
+        
+        <div class="footer">
+            ✨ Click tasks to complete them ✨
+        </div>
+        
+        <!-- Doodle decorations -->
+        <div class="doodle doodle-1">✎</div>
+        <div class="doodle doodle-2">☑️</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const taskInput = document.getElementById('taskInput');
+            const addButton = document.getElementById('addTask');
+            const taskList = document.getElementById('taskList');
+            
+            // Add new task
+            function addTask() {
+                const taskText = taskInput.value.trim();
+                if (taskText) {
+                    createTaskElement(taskText);
+                    taskInput.value = '';
+                    taskInput.focus();
+                    
+                    // Playful animation
+                    addButton.textContent = 'Added!';
+                    setTimeout(() => {
+                        addButton.textContent = 'Add';
+                    }, 1000);
+                }
+            }
+            
+            // Create task element
+            function createTaskElement(text) {
+                // Remove empty state if it exists
+                if (taskList.querySelector('.empty-state')) {
+                    taskList.innerHTML = '';
+                }
+                
+                const taskId = Date.now();
+                const taskItem = document.createElement('li');
+                taskItem.className = 'task-item';
+                taskItem.innerHTML = `
+                    <span class="task-text">${text}</span>
+                    <button class="delete-btn" aria-label="Delete task">✕</button>
+                `;
+                
+                // Add to the beginning of the list
+                taskList.insertBefore(taskItem, taskList.firstChild);
+                
+                // Add event listeners
+                const taskText = taskItem.querySelector('.task-text');
+                const deleteBtn = taskItem.querySelector('.delete-btn');
+                
+                taskText.addEventListener('click', function() {
+                    this.classList.toggle('completed');
+                    
+                    // Playful checkmark effect
+                    if (this.classList.contains('completed')) {
+                        this.insertAdjacentHTML('afterend', '<span class="doodle" style="position:absolute;right:40px;font-size:1.5rem;">✓</span>');
+                        setTimeout(() => {
+                            const check = taskItem.querySelector('.doodle');
+                            if (check) check.remove();
+                        }, 1000);
+                    }
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    // Playful delete animation
+                    taskItem.style.transform = 'rotate(5deg) scale(0.9)';
+                    taskItem.style.opacity = '0';
+                    setTimeout(() => {
+                        taskItem.remove();
+                        
+                        // Show empty state if no tasks left
+                        if (taskList.children.length === 0) {
+                            taskList.innerHTML = '<div class="empty-state">No tasks yet! Add something fun to do ✨</div>';
+                        }
+                    }, 300);
+                });
+            }
+            
+            // Event listeners
+            addButton.addEventListener('click', addTask);
+            
+            taskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+            
+            // Example tasks
+            const exampleTasks = [
+                "Doodle in the margins",
+                "Plan world domination",
+                "Pet a puppy",
+                "Eat some snacks"
+            ];
+            
+            // Add some example tasks 
+            setTimeout(() => {
+                if (taskList.querySelector('.empty-state')) {
+                    exampleTasks.forEach((task, index) => {
+                        setTimeout(() => {
+                            createTaskElement(task);
+                        }, index * 200);
+                    });
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
